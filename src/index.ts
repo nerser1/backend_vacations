@@ -9,7 +9,9 @@ dotenv.config();
 const JWT_SECRET = process.env.JWT_SECRET || "fallback_secret";
 const app = express();
 const PORT = process.env.PORT || 3002;
-const dbPool = DBPoolRequest;
+const dbPool = mysql.createPool({
+  uri: process.env.DATABASE_URL
+});;
 app.use(cors());
 app.use(express.json());
 
